@@ -1,0 +1,40 @@
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background: #1e293b;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  padding: 24px;
+  font-size: 20px;
+  font-weight: bold;
+  border-bottom: 1px solid #334155;
+}
+
+nav ul {
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+}
+
+nav li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 24px;
+  cursor: pointer;
+
+  transition: background 0.2s;
+}
+
+nav li:hover {
+  background: #334155;
+}
+
+.logout {
+  margin-top: 40px;
+}
