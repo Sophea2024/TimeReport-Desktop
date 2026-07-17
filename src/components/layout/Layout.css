@@ -5,6 +5,12 @@
 
 .content {
   flex: 1;
-  background: #f8fafc;
-  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  background: #F8FAFC;
+}
+
+.content main {
+  padding: 30px;
+  flex: 1;
 }

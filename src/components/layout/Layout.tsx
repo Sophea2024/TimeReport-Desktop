@@ -1,5 +1,6 @@
 import "./Layout.css";
 import Sidebar from "./Sidebar";
+import Header from "./Header";
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -10,9 +11,13 @@ function Layout({ children}: LayoutProps) {
     <div className="layout">
       <Sidebar />
 
-      <main className="content">
-        {children}
-      </main>
+      <div className="content">
+        <Header />
+
+        <main>
+          {children}
+        </main>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import "./Sidebar.css";
+import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
   Clock3,
@@ -14,33 +15,33 @@ function Sidebar() {
         <h2>TimeReport</h2>
       </div>
 
-      <nav>
-        <ul>
-          <li>
-            <LayoutDashboard size={20} />
-            <span>Dashboard</span>
-          </li>
+      <nav className="menu">
+        <NavLink to="/" end className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+          <LayoutDashboard size={20} />
+          <span>Dashboard</span>
+        </NavLink>
 
-          <li>
-            <Clock3 size={20} />
-            <span>Zeiterfassung</span>
-          </li>
+        <NavLink
+          to="/timetracking"
+          className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+        >
+          <Clock3 size={20} />
+          <span>Zeiterfassung</span>
+        </NavLink>
 
-          <li>
-            <FileText size={20} />
-            <span>Berichte</span>
-          </li>
+        <NavLink to="/reports" className={({ isActive }) => isActive ? "nav-link active" : "nav-link" }>
+          <FileText size={20} />
+          <span>Berichte</span>
+        </NavLink>
 
-          <li>
-            <Settings size={20} />
-            <span>Einstellungen</span>
-          </li>
-
-          <li className="logout">
-            <LogOut size={20} />
-            <span>Abmelden</span>
-          </li>
-        </ul>
+        <NavLink to="/settings" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+          <Settings size={20} />
+          <span>Einstellungen</span>
+        </NavLink>
+        <div className="logout">
+          <LogOut size={20} />
+          <span>Abmelden</span>
+        </div>
       </nav>
     </aside>
   );
