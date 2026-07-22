@@ -1,7 +1,14 @@
 import "./Header.css";
+import { useAuth } from "../../context/AuthContext";
 
 function Header() {
-  const today = new Date().toLocaleDateString("de-DE");
+  const { username } = useAuth();
+  const today = new Date().toLocaleDateString("de-DE", {
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
 
   return (
     <header className="header">
@@ -13,7 +20,7 @@ function Header() {
         <span>{today}</span>
 
         <div className="user">
-          👤 Gast
+          👤 {username || "Gast"}
         </div>
       </div>
     </header>

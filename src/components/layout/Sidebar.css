@@ -1,39 +1,118 @@
+.sidebar {
+  width:280px;
+  min-width:280px;
+  flex-shrink:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:#1E293B;
+  color:white;
+}
+
+
+
+/* Logo */
+.logo {
+  padding:25px 24px;
+  border-bottom:
+  1px solid rgba(255,255,255,.1);
+}
+
+.logo h2 {
+  margin:0;
+  font-size:24px;
+  font-weight:700;
+}
+
+.logo span {
+  color:#60A5FA;
+}
+
+.logo small {
+  display:block;
+  margin-top:5px;
+  color:#94A3B8;
+  font-size:12px;
+}
+
+/* Navigation */
 .menu {
-  display: flex;
-  flex-direction: column;
-  margin-top: 20px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  padding-top:20px;
 }
 
 .nav-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  padding: 14px 24px;
-
-  color: white;
-  text-decoration: none;
-
-  transition: background 0.2s;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:4px 12px;
+  padding:13px 16px;
+  color:#E2E8F0;
+  text-decoration:none;
+  border-radius:10px;
+  transition:
+  all .2s ease;
 }
 
 .nav-link:hover {
-  background: #2563EB;
+  background:#2563EB;
+  color:white;
 }
 
 .nav-link.active {
-  background: #3B82F6;
-  font-weight: bold;
+  background:#3B82F6;
+  color:white;
+  font-weight:600;
 }
 
+/* Footer */
+.sidebar-footer {
+  border-top:
+  1px solid rgba(255,255,255,.15);
+  padding:16px;
+}
+
+/* Benutzer */
+.user {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.user small {
+  display:block;
+  color:#94A3B8;
+}
+
+.avatar {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#3B82F6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+}
+
+/* Logout */
 .logout {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 16px;
+  border:none;
+  border-radius:10px;
+  background:transparent;
+  color:white;
+  cursor:pointer;
+  font-size:15px;
+}
 
-  padding: 20px 24px;
-
-  cursor: pointer;
-  border-top: 1px solid rgba(255,255,255,.15);
+.logout:hover {
+  background:#DC2626;
 }
