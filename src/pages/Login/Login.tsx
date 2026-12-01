@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
-import { useAuth } from "../../context/AuthContext";
-import { login as loginService } from "../../services/auth/authService";
+import { useAuth } from "../../context/useAuth";
+import { login as loginService } from "../../Services/auth/authService";
 
 function Login() {
   const navigate = useNavigate();
@@ -12,29 +12,42 @@ function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  function handleLogin(e: React.FormEvent){
+  async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
 
-    if(loginService(username, password)){
-      setError("");
-      login(username);
-      navigate("/");
-    } else {
-      setError("Benutzername oder Passwort ist falsch.");
+    setError("");
+
+    try {
+      const user = await loginService(username, password);
+      console.log(
+        "Login-Ergebnis:",
+        user
+          ? "Benutzer gefunden und authentifiziert"
+          : "Anmeldung fehlgeschlagen",
+      );
+      if (user) {
+        login(user);
+        navigate("/", { replace: true });
+      } else {
+        setError("Benutzername oder Passwort ist falsch.");
+      }
+    } catch (error) {
+      console.error("Login fehlgeschlagen:", error);
+
+      setError("Beim Anmelden ist ein Fehler aufgetreten.");
     }
   }
 
   return (
     <div className="login-page">
       <div className="login-card">
-
         <h1>TimeReport Desktop</h1>
         <p>Bitte melden Sie sich an.</p>
 
         <form onSubmit={handleLogin}>
           <div className="form-group">
             <label>Benutzername</label>
-            <input 
+            <input
               type="text"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
@@ -52,15 +65,11 @@ function Login() {
             />
           </div>
 
-          {error && (
-            <p className="error">{error}</p>
-          )}
+          {error && <p className="error">{error}</p>}
 
-          <button type="submit">
-            Anmelden
-          </button>
+          <button type="submit">Anmelden</button>
         </form>
-      </div>      
+      </div>
     </div>
   );
 }

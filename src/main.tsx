@@ -1,21 +1,16 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from "react-router-dom";
-import App from './App.tsx';
-import './index.css';
-import { AuthProvider } from './context/AuthContext.tsx';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { HashRouter } from "react-router-dom";
+import App from "./App.tsx";
+import "./index.css";
+import { AuthProvider } from "./context/AuthContext.tsx";
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <HashRouter>
       <AuthProvider>
         <App />
-      </AuthProvider>      
-    </BrowserRouter>
-  </React.StrictMode>
-)
-
-// Use contextBridge
-window.ipcRenderer.on('main-process-message', (_event, message) => {
-  console.log(message)
-})
+      </AuthProvider>
+    </HashRouter>
+  </React.StrictMode>,
+);

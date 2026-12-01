@@ -1,33 +1,79 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useState, useEffect, ReactNode } from "react";
+
+export type AuthUser = {
+  id: string;
+  username: string;
+  displayName: string;
+  role: string;
+};
 
 type AuthContextType = {
+  user: AuthUser | null;
   isLoggedIn: boolean;
+  isLoading: boolean;
   username: string;
-  login: (username: string) => void;
-  logout: () => void;
-}
+  login: (user: AuthUser) => void;
+  logout: () => Promise<void>;
+};
 
-const AuthContext = createContext<AuthContextType | null>(null);
+export const AuthContext = createContext<AuthContextType | null>(null);
 
-export function AuthProvider({ children}: {children: ReactNode }) {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [username, setUsername] = useState("");
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  function login(username: string) {
-    setUsername(username);
-    setIsLoggedIn(true);
+  // Beim Start den Sitzungsstatus im Hauptprozess abfragen
+  useEffect(() => {
+    let active = true;
+
+    async function checkSession() {
+      try {
+        const currentUser = await window.database.getCurrentSession();
+
+        if (active) {
+          setUser(currentUser);
+        }
+      } catch (error) {
+        console.error("Sitzungsprüfung fehlgeschlagen:", error);
+
+        if (active) {
+          setUser(null);
+        }
+      } finally {
+        if (active) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    checkSession();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Benutzer nach erfolgreicher Anmeldung übernehmen
+  function login(user: AuthUser) {
+    setUser(user);
   }
 
-  function logout() {
-    setUsername("");
-    setIsLoggedIn(false);
+  // Sitzung im Hauptprozess beenden
+  async function logout() {
+    try {
+      await window.database.logout();
+    } finally {
+      setUser(null);
+    }
   }
 
   return (
     <AuthContext.Provider
       value={{
-        isLoggedIn,
-        username,
+        user,
+        isLoggedIn: user !== null,
+        isLoading,
+        username: user?.username ?? "",
         login,
         logout,
       }}
@@ -35,14 +81,4 @@ export function AuthProvider({ children}: {children: ReactNode }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-
-  if(!context) {
-    throw new Error("useAuth muss innerhalb von AuthProvider verwender werden.");
-  }
-
-  return context;
 }

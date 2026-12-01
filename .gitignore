@@ -23,3 +23,36 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Build outputs
+release/
+build/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Electron / Chromium runtime data
+/Cache/
+/Code Cache/
+/DawnGraphiteCache/
+/DawnWebGPUCache/
+/GPUCache/
+/Network/
+/Local Storage/
+/Session Storage/
+/Shared Dictionary/
+/SharedStorage
+/DIPS
+/Local State
+/Preferences

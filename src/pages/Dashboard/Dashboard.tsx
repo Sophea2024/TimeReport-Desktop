@@ -1,6 +1,7 @@
 import "./Dashboard.css";
 import { Clock3, FileText, User, Settings } from "lucide-react";
-import { useAuth } from "../../context/AuthContext";
+import { Link } from "react-router-dom";
+import { useAuth } from "../../context/useAuth";
 
 function Dashboard() {
   const { username } = useAuth();
@@ -9,34 +10,32 @@ function Dashboard() {
     <div className="dashboard">
       <h1>Willkommen, {username}!</h1>
 
-      <p className="welcome">
-        Willkommen zurück, {username}!
-      </p>
+      <p className="welcome">Willkommen zurück, {username}!</p>
 
       <div className="cards">
-        <div className="card">
+        <Link to="/timetracking" className="card">
           <Clock3 size={20} />
           <h3>Zeiterfassung</h3>
           <p>Arbeitsbeginn und Arbeitsende erfassen.</p>
-        </div>
+        </Link>
 
-        <div>
+        <Link to="/reports" className="card">
           <FileText size={36} />
           <h3>Berichte</h3>
           <p>Tages-, Wochen- und Monatsberichte anzeigen.</p>
-        </div>
+        </Link>
 
-        <div className="card">
+        <Link to="/users" className="card">
           <User size={36} />
           <h3>Benutzer</h3>
           <p>Benutzerinformationen verwalten.</p>
-        </div>
+        </Link>
 
-        <div className="card">
+        <Link to="/settings" className="card">
           <Settings size={36} />
           <h3>Einstellungen</h3>
           <p>Programm individuell konfigurieren.</p>
-        </div>
+        </Link>
       </div>
     </div>
   );

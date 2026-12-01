@@ -1,5 +1,5 @@
 import "./Header.css";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 
 function Header() {
   const { username } = useAuth();
@@ -19,9 +19,7 @@ function Header() {
       <div className="header-right">
         <span>{today}</span>
 
-        <div className="user">
-          👤 {username || "Gast"}
-        </div>
+        <div className="user">👤 {username || "Gast"}</div>
       </div>
     </header>
   );
