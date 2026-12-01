@@ -1,30 +1,75 @@
-# React + TypeScript + Vite
+# 🚀 TimeReport-Desktop
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Professional Time Tracking, Reporting & Productivity Management
 
-Currently, two official plugins are available:
+A modern desktop application for professional time tracking, reporting, and productivity management.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Built with React, TypeScript, Electron, and SQLite.
 
-## Expanding the ESLint configuration
+Developed with AI-assisted support.
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Overview
 
-- Configure the top-level `parserOptions` property like this:
+TimeReport-Desktop is a desktop software project designed to provide a structured and efficient approach to time tracking, reporting, and productivity management.
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
-```
+The application combines a modern frontend with a desktop runtime and a local SQLite database.
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Features
+
+Professional desktop application
+
+Time tracking and management
+
+Reporting and productivity overview
+
+Local database powered by SQLite
+
+Modern user interface built with React
+
+Type-safe application development with TypeScript
+
+Note: Adjust this list to match the features currently implemented in the application.
+
+## 🛠️ Technology Stack
+
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="35%">Technology</th>
+      <th align="left" width="65%">Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>⚛️ React</td>
+      <td>User Interface</td>
+    </tr>
+    <tr>
+      <td>📘 TypeScript</td>
+      <td>Type-safe Application Development</td>
+    </tr>
+    <tr>
+      <td>⚡ Electron</td>
+      <td>Desktop Application Framework</td>
+    </tr>
+    <tr>
+      <td>🗄️ SQLite</td>
+      <td>Local Database Management</td>
+    </tr>
+  </tbody>
+</table>
+
+### 📊 Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### ⏱️ Time Tracking
+![Time Tracking](screenshots/time-tracking.png)
+
+### 📅 Work Management
+![Work Management](screenshots/work-management.png)
+
+### 📈 Reports & Analytics
+![Reports](screenshots/manthly-report.png)
+
+### ⚙️ Settings
+![Settings](screenshots/setting.png)
